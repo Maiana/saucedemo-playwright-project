@@ -9,6 +9,7 @@ Professional QA automation framework for testing the SauceDemo web application u
 - [Project Structure](#project-structure)
 - [Setup Instructions](#setup-instructions)
 - [Running Tests](#running-tests)
+- [Slack Notifications](#-slack-notifications)
 - [Project Architecture](#project-architecture)
 - [Test Strategy](#test-strategy)
 - [Best Practices](#best-practices)
@@ -150,7 +151,78 @@ npx playwright show-report
 
 ---
 
+## 🚨 Slack Notifications
+
+This project includes automatic Slack notifications for test results.
+
+### Setup
+
+1. **Create a Slack Webhook:**
+   - Go to your Slack workspace settings
+   - Create an Incoming Webhook for your desired channel
+   - Copy the webhook URL
+
+2. **Add the webhook to GitHub Secrets:**
+   - Go to your repository → Settings → Secrets and variables → Actions
+   - Click "New repository secret"
+   - Name: `SLACK_WEBHOOK_URL`
+   - Value: Your webhook URL
+
+### When Notifications Are Sent
+
+- **On push to `main`** — tests run and result is sent to Slack
+- **On pull requests to `main`** — tests run and result is sent to Slack
+- **Nightly schedule** — tests run every day at 8 PM Barcelona time (UTC+2 summer, UTC+1 winter)
+
+### Slack Message Format
+
+**On Success (Local Run):**
+```
+*Playwright CI run*
+Repository: local
+Branch: local
+Status: ✅ Passed
+Tests: 18 total • 18 passed • 0 failed • 0 skipped
+All the tests have passed!
+```
+
+**On Success (PR/CI Run):**
+```
+*Playwright CI run*
+Repository: Maiana/saucedemo-playwight-project
+Branch: 1/merge
+Status: ✅ Passed
+Tests: 18 total • 18 passed • 0 failed • 0 skipped
+Run: https://github.com/Maiana/saucedemo-playwight-project/actions/runs/28780081328
+All the tests have passed!
+```
+
+**On Failure:**
+```
+*Playwright CI run*
+Repository: your-repo
+Branch: main
+Status: ❌ Failed
+Tests: X total • Y passed • Z failed • 0 skipped
+Run: https://github.com/your-repo/actions/runs/xxxxx
+Failed tests:
+• Test Name (file.spec.ts)
+  Error message...
+```
+
+### Local Testing
+
+To test Slack notifications locally:
+
+```bash
+export SLACK_WEBHOOK_URL="https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+npx playwright test
+```
+
+---
+
 ## 🏗 Project Architecture
+
 
 ## Page Object Model (POM)
 
