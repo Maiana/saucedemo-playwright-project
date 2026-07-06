@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -25,6 +26,7 @@ export default defineConfig({
     ['html'],
     ['json', { outputFile: 'test-results/results.json' }],
     ['junit', { outputFile: 'test-results/results.xml' }],
+    ['./src/reporters/slack-reporter'],
   ],
 
   /* Shared settings for all the projects. See https://playwright.dev/docs/api/class-testoptions. */
