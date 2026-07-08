@@ -6,7 +6,7 @@ test.describe('Cart Operations', () => {
     await loginAsStandardUser(loginPage, productsPage, page);
   });
 
-  test.describe('Add to Cart', () => {
+  test.describe('@Critical Add to Cart', () => {
 
     test('should add product and update UI state', async ({
       productsPage,
@@ -22,7 +22,7 @@ test.describe('Cart Operations', () => {
     });
   });
 
-  test.describe('Remove from Cart', () => {
+  test.describe('@Critical Remove from Cart', () => {
     test('should remove product and update UI state', async ({
       productsPage,
     }) => {

@@ -10,7 +10,7 @@ test.describe('Purchase Flow', () => {
     await loginAsStandardUser(loginPage, productsPage, page);
   });
 
-  test('should complete a purchase successfully', async ({
+  test('@Critical should complete a purchase successfully', async ({
     productsPage,
     cartPage,
     checkoutInformationPage,
