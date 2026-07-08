@@ -9,6 +9,14 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
 
+  /* Test timeout */
+  timeout: 30000,
+
+  /* Expect timeout */
+  expect: {
+    timeout: 5000,
+  },
+
   /* Run tests in files in parallel */
   fullyParallel: true,
 
@@ -27,6 +35,7 @@ export default defineConfig({
     ['json', { outputFile: 'test-results/results.json' }],
     ['junit', { outputFile: 'test-results/results.xml' }],
     ['./src/reporters/slack-reporter'],
+    ['list'],
   ],
 
   /* Shared settings for all the projects. See https://playwright.dev/docs/api/class-testoptions. */
@@ -49,6 +58,13 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
+      name: 'chrome',
+      use: { ...devices['Desktop Chrome'],
+        channel: 'chrome'
+       },
     },
 
     {
