@@ -280,18 +280,74 @@ This approach improves readability and aligns tests with business flows.
 
 ## 📊 Test Strategy
 
-Tests are organized by user journeys:
+Tests are organized around business-critical user journeys rather than individual pages.
 
-- Login scenarios (valid and invalid users)
-- Cart operations (add/remove items)
+Current test coverage includes:
+
+- Login scenarios
+- Cart operations
 - End-to-end purchase flow
 
-The main E2E test validates:
-1. Login
-2. Add product to cart
-3. Checkout flow
-4. Price validation
-5. Order completion
+### Test Classification
+
+Tests that validate the application's core functionality are tagged with `@critical`.
+
+These tests are executed on every Pull Request to provide fast feedback and quickly identify regressions in the most important user journeys.
+
+Examples include:
+
+- User authentication
+- Adding products to the cart
+- Removing products from the cart
+- Complete checkout flow
+
+All remaining tests are part of the regression suite and are executed during the nightly pipeline. Since the nightly workflow runs the entire test suite, no additional `@regression` tag is required.
+---
+
+## 🌐 Browser Strategy
+
+This framework follows a layered browser strategy to balance execution speed, stability, and browser compatibility.
+
+### Pull Request Pipeline
+
+Every Pull Request executes only the `@critical` suite against:
+
+- Chromium
+- Firefox
+- WebKit
+
+This provides fast feedback while validating the three major browser rendering engines:
+
+| Browser  | Rendering Engine |
+|----------|------------------|
+| Chromium | Blink            |
+| Firefox  | Gecko            |
+| WebKit   | WebKit           |
+
+Google Chrome is intentionally excluded from the Pull Request pipeline because Chromium already validates the Blink rendering engine, keeping execution time lower without significantly reducing coverage.
+
+### Nightly Pipeline
+
+The nightly execution runs the complete regression suite on:
+
+- Chromium
+- Google Chrome
+- Firefox
+- WebKit
+
+Running Chrome in the nightly pipeline provides an additional validation against the official Google Chrome browser used by most end users while maintaining fast feedback during code reviews.
+
+### Why Chromium Instead of Chrome?
+
+Chromium is used as the primary browser because Playwright ships with a managed browser version, ensuring:
+
+- Consistent browser versions across developers and CI
+- Stable and reproducible test execution
+- Controlled browser upgrades through Playwright releases
+
+Google Chrome is executed separately during the nightly pipeline to validate compatibility with the official browser distribution.
+
+This approach balances reliability, execution time, and real-world browser coverage.
 
 ---
 
