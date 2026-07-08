@@ -8,7 +8,7 @@ test.describe('Login Tests', () => {
   });
 
   test.describe('Standard User Login', () => {
-    test('should successfully login with standard_user and display products', async ({
+    test('@Critical should successfully login with standard_user and display products', async ({
       page,
       loginPage,
       productsPage,
@@ -26,7 +26,7 @@ test.describe('Login Tests', () => {
     });
   });
 
-  test.describe('Locked Out User Login', () => {
+  test.describe('@Critical Locked Out User Login', () => {
     test('should show error message for locked_out_user', async ({ loginPage }) => {
       const { username, password } = users.locked;
 
@@ -37,7 +37,7 @@ test.describe('Login Tests', () => {
         .toContainText(EXPECTED_TEXT.LOCKED_OUT_ERROR);
     });
 
-    test('should prevent locked_out_user from accessing inventory', async ({ loginPage, page }) => {
+    test('@Critical should prevent locked_out_user from accessing inventory', async ({ loginPage, page }) => {
       const { username, password } = users.locked;
 
       await loginPage.login(username, password);
